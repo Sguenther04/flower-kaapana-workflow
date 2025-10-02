@@ -1,0 +1,24 @@
+# templates/np-flower-server-ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-flower-server-ingress
+  labels:
+    app: flower-server
+spec:
+  podSelector:
+    matchLabels:
+      app: flower-server
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: flower-client
+        - podSelector:
+            matchLabels:
+              app: wait-for-server
+      ports:
+        - protocol: TCP
+          port: 8080

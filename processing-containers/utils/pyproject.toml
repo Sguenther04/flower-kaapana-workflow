@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "utils"                          # Paketname = Importname
+version = "0.1.0"
+description = "Shared utilities for Flower client/server"
+requires-python = ">=3.9"
+dependencies = [
+    "flwr_datasets==0.5.0",
+    "numpy==2.3.3",
+    "pandas>=2.2,<3.0",
+    "torch==2.5.1",
+    "torchmetrics==1.8.2",
+    "torchvision==0.20.1",
+]
+
+[tool.setuptools]
+packages = ["utils"]

@@ -1,0 +1,23 @@
+FROM local-only/base-python-gpu:latest 
+
+LABEL IMAGE="flower-client"
+LABEL VERSION="0.1.0"
+LABEL BUILD_IGNORE="False"
+
+WORKDIR /kaapana/app/flower-client
+
+# Requirements installieren
+COPY flower-client/files /kaapana/app/flower-client/
+COPY utils/ /tmp/utils/
+
+RUN pip install --upgrade pip && \
+    pip install -c https://codebase.helmholtz.cloud/kaapana/constraints/-/raw/0.4.0/constraints.txt -r requirements.txt && \
+    pip install /tmp/utils
+
+
+CMD ["python3", "-u", "flower_client.py", "8080"]
+
+
+
+
+

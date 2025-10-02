@@ -1,0 +1,16 @@
+FROM local-only/base-python-cpu:latest
+
+
+LABEL IMAGE="dag-flower-simulation"
+LABEL VERSION="0.1.0"
+LABEL BUILD_IGNORE="False"
+
+# Copy Operators and Dag
+COPY files/dag_flower_method.py /kaapana/tmp/dags/
+COPY files/flower_method/__init__.py /kaapana/tmp/dags/flower_method/
+COPY files/flower_method/FlowerClientOperator.py /kaapana/tmp/dags/flower_method/
+COPY files/flower_method/FlowerServerOperator.py /kaapana/tmp/dags/flower_method/
+COPY files/flower_method/WaitForServerOperator.py /kaapana/tmp/dags/flower_method/
+COPY files/flower_method/DataProviderOperator.py /kaapana/tmp/dags/flower_method/
+#austauschen indem man direkt ins mounted Verzeichnis kopiert
+CMD bash -c "cp -r /kaapana/tmp/dags/* /kaapana/mounted/workflows/dags/"

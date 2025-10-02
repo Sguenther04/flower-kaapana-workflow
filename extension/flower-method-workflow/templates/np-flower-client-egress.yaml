@@ -1,0 +1,36 @@
+# templates/np-flower-client-egress.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-flower-client-egress
+  labels:
+    app: flower-client
+spec:
+  podSelector:
+    matchLabels:
+      app: flower-client
+  policyTypes:
+    - Egress
+  egress:
+    # 1) Erlaubt DNS zu CoreDNS (kube-system/kube-dns)
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+
+    # 2) Deine bestehende Regel zum Flower-Server bleibt bestehen:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: flower-server
+      ports:
+        - protocol: TCP
+          port: 8080

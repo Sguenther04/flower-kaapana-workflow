@@ -1,0 +1,18 @@
+FROM local-only/base-python-cpu:latest
+WORKDIR /kaapana/app
+
+LABEL IMAGE="wait-for-server"
+LABEL VERSION="0.1.0"
+LABEL BUILD_IGNORE="False"
+
+
+WORKDIR /kaapana/app
+
+# Requirements installieren
+
+# Projektdateien kopieren
+COPY files/wait_for_server.py /kaapana/app/
+
+
+CMD ["python", "-u", "wait_for_server.py"]
+

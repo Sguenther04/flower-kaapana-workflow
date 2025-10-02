@@ -1,0 +1,20 @@
+FROM local-only/base-python-cpu:latest
+
+
+
+LABEL IMAGE="flower-server"
+LABEL VERSION="0.1.0"
+LABEL BUILD_IGNORE="False"
+
+WORKDIR /kaapana/app/flower-server
+
+# Requirements i/tallieren
+COPY flower-server/files /kaapana/app/flower-server/
+COPY utils/ /tmp/utils/
+
+RUN pip install --upgrade pip && \
+    pip install -c https://codebase.helmholtz.cloud/kaapana/constraints/-/raw/0.4.0/constraints.txt -r requirements.txt && \
+    pip install /tmp/utils
+
+
+CMD ["python", "-u", "server.py"]

@@ -1,0 +1,26 @@
+FROM local-only/base-python-cpu:latest
+
+LABEL IMAGE="dataprovider"
+LABEL VERSION="0.1.0"
+LABEL BUILD_IGNORE="False"
+
+WORKDIR /kaapana/app/dataprovider
+
+COPY files /kaapana/app/dataprovider/
+
+RUN pip install --upgrade pip && \
+    pip install -c https://codebase.helmholtz.cloud/kaapana/constraints/-/raw/0.4.0/constraints.txt -r requirements.txt
+
+
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+    
+ENV HF_DATASETS_CACHE=/tmp/hf-cache
+RUN python prep_data.py
+
+
+# Standard-Umgebungsvariablen für Pfade
+ENV MEDMNIST_BASE=/opt/flwr/data/medmnist/tissuemnist 
+
+CMD ["python", "-u", "dataprovider.py"]
